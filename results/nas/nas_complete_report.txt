@@ -1,0 +1,118 @@
+===========================================
+NEURAL ARCHITECTURE SEARCH - REPORTE COMPLETO
+===========================================
+
+FECHA DE EJECUCIÓN: 2025-05-09
+TIEMPO TOTAL DE BÚSQUEDA: 2 horas 10 minutos 22 segundos
+
+1. CONFIGURACIÓN INICIAL
+-----------------------
+Dataset: /Users/felixsuarez/Downloads/RadComOta2.45GHz.hdf5
+Muestras por clase: 5000
+Combinación AM: Activada
+Número de trials: 20
+Épocas por trial: 30
+Batch size: 32
+Estrategia: Bayesian
+Mecanismos de atención: Activados
+Conexiones residuales: Activadas
+Data augmentation: Activado
+
+2. HIPERPARÁMETROS ÓPTIMOS
+--------------------------
+{
+    "use_augmentation": false,
+    "noise_level": 0.05,
+    "filters_1": 32,
+    "kernel_size_1": 3,
+    "use_batch_norm_1": false,
+    "activation": "elu",
+    "use_attention": false,
+    "use_residual": true,
+    "pooling_type_1": "avg",
+    "filters_2": 128,
+    "kernel_size_2": 5,
+    "use_batch_norm_2": false,
+    "global_pooling": "max",
+    "units_1": 128,
+    "dropout_rate": 0.4,
+    "use_second_dense": true,
+    "optimizer": "adam",
+    "learning_rate": 0.00011510936029076842,
+    "units_2": 32
+}
+
+3. RESULTADOS DE ENTRENAMIENTO
+-----------------------------
+Mejor precisión de validación: 98.25%
+Precisión en conjunto de prueba: 97.33%
+Pérdida en conjunto de prueba: 0.0609
+
+4. EVOLUCIÓN DE LA BÚSQUEDA
+---------------------------
+Trial 1: val_accuracy: 0.9824 (Mejor hasta el momento)
+Trial 2: val_accuracy: 0.9643
+Trial 3: val_accuracy: 0.9476
+Trial 4: val_accuracy: 0.9333
+Trial 5: val_accuracy: 0.9590
+Trial 6: val_accuracy: 0.9561
+Trial 7: val_accuracy: 0.9535
+Trial 8: val_accuracy: 0.9575
+Trial 9: val_accuracy: 0.9615
+Trial 10: val_accuracy: 0.9629
+Trial 11: val_accuracy: 0.9642
+Trial 12: val_accuracy: 0.9623
+Trial 13: val_accuracy: 0.9630
+Trial 14: val_accuracy: 0.9623
+Trial 15: val_accuracy: 0.9643
+Trial 16: val_accuracy: 0.9476
+Trial 17: val_accuracy: 0.9590
+Trial 18: val_accuracy: 0.9333
+Trial 19: val_accuracy: 0.9805
+Trial 20: val_accuracy: 0.9561
+
+5. ARQUITECTURA FINAL
+--------------------
+El modelo final consiste en:
+- Capa de entrada: Forma del input_shape
+- Bloque convolucional 1:
+  * 32 filtros, kernel 3x3
+  * Activación ELU
+  * Conexiones residuales
+  * Pooling promedio
+- Bloque convolucional 2:
+  * 128 filtros, kernel 5x5
+  * Activación ELU
+  * Pooling global máximo
+- Capas densas:
+  * 128 unidades + dropout 0.4
+  * 32 unidades
+  * Capa de salida con softmax
+
+6. OPTIMIZACIÓN
+--------------
+Optimizador: Adam
+Learning rate inicial: 0.000115
+Learning rate final: 1e-6
+Batch size: 32
+Épocas: 30
+
+7. ARCHIVOS GUARDADOS
+--------------------
+- Modelo: results/nas/best_model.h5
+- Hiperparámetros: results/nas/best_hyperparameters.json
+- Resultados de búsqueda: results/nas/search_results.json
+- Logs: results/nas/logs/simple_nas.log
+- Checkpoints: results/nas/checkpoints/
+
+8. NOTAS ADICIONALES
+-------------------
+- El modelo muestra un excelente rendimiento con una precisión del 97.33% en el conjunto de prueba
+- La arquitectura final es relativamente simple pero efectiva
+- Las conexiones residuales y el uso de ELU como función de activación fueron clave para el rendimiento
+- El dropout de 0.4 ayudó a prevenir el sobreajuste
+- La búsqueda Bayesiana encontró una buena solución temprano (Trial 1) pero continuó explorando para validar
+
+===========================================
+FIN DEL REPORTE
+=========================================== 
